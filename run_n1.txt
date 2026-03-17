@@ -1,0 +1,47 @@
+
+************************************************************
+*   PARALLEL MANDELBROT SET ΓÇö MPI BENCHMARK                *
+*   Image: 2048x2048 | Max iterations: 1000            *
+*   Processes: 1 | Mode: both                            
+************************************************************
+
+============================================================
+  [STATIC DECOMPOSITION] Process Assignments
+============================================================
+  [Stage 1] Process 0: rows 0 - 2047 (2048 rows)
+
+  [Stage 2] Per-process computation times:
+  Process 0: 2.1161s (2048 rows)
+  >> Image written: mandelbrot_static.ppm (2048x2048)
+
+  [Stage 3] Static strategy completed.
+  >> Total time: 2.1450s (1 processes)
+  >> Image written: mandelbrot_static.ppm
+============================================================
+  >> Result saved to benchmark_results.txt
+
+
+============================================================
+  [DYNAMIC WORK POOL] Master-Worker Strategy
+============================================================
+  [Stage 4] Single process mode ΓÇö computing all 2048 rows locally
+  >> Image written: mandelbrot_dynamic.ppm (2048x2048)
+
+  [Stage 5] Dynamic strategy completed.
+  >> Total time: 2.0916s (1 process)
+  >> Image written: mandelbrot_dynamic.ppm
+============================================================
+  >> Result saved to benchmark_results.txt
+
+
+  [Stage 6] Current benchmark results so far:
+
+============================================================
+  BENCHMARK RESULTS - Mandelbrot 2048x2048
+============================================================
+  Strategy       | Processes | Time (s) | Speedup | Efficiency
+  ---------------------------------------------------------------
+  Static         | 1         | 2.15     | 1.00    x| 100.0%
+  Dynamic        | 1         | 2.09     | 1.00    x| 100.0%
+============================================================
+

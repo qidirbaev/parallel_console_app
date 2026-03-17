@@ -1,0 +1,9 @@
+MSBuild version 17.14.23+b0019275e for .NET Framework
+
+  parallel_console_app.cpp
+  Generating code
+  2 of 452 functions ( 0.4%) were compiled, the rest were copied from previous compilation.
+    0 functions were new in current compilation
+    0 functions had inline decision re-evaluated but remain unchanged
+  Finished generating code
+  parallel_console_app.vcxproj -> C:\CPP_Projects\parallel_console_app\x64\Release\parallel_console_app.exe

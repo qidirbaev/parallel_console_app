@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\CPP_Projects\\parallel_console_app\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{DAEB7015-9C9C-43BB-828E-6794CF929F0C}|parallel_console_app.vcxproj|C:\\CPP_Projects\\parallel_console_app\\parallel_console_app.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{DAEB7015-9C9C-43BB-828E-6794CF929F0C}|parallel_console_app.vcxproj|solutionrelative:parallel_console_app.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "parallel_console_app.cpp",
+              "DocumentMoniker": "C:\\CPP_Projects\\parallel_console_app\\parallel_console_app.cpp",
+              "RelativeDocumentMoniker": "parallel_console_app.cpp",
+              "ToolTip": "C:\\CPP_Projects\\parallel_console_app\\parallel_console_app.cpp",
+              "RelativeToolTip": "parallel_console_app.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-03-17T09:47:40.895Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

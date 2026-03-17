@@ -1,0 +1,241 @@
+﻿O'ZBEKISTON RESPUBLIKASI AXBOROT TEXNOLOGIYALARI VA
+     KOMMUNIKATSIYALARINI RIVOJLANTIRISH VAZIRLIGI
+     
+MUHAMMAD AL-XORAZMIY NOMIDAGI TOSHKENT AXBOROT
+     TEXNOLOGIYALARI UNIVERSITETI
+     
+     
+     "KOMPYUTER TIZIMLARI" kafedrasi
+     "Masofadan zondlash asoslari" fanidan
+     
+     
+     Ko'p manbali tasvirlarni fazoviy moslashtirish
+     
+     mavzusidagi
+     
+  MUSTAQIL ISHI
+     
+     Guruh: 	210-22
+     Bajardi: 	Kidirbaev Begzat Jumabay uli
+     Tekshirdi: 	Jamolov Xudoyorxon Muzaffar o'g'li
+     
+     
+     Toshkent - 2026
+     
+
+     REJA:
+
+QISQARTMA SO'ZLARGA IZOHI:	3
+KIRISH	4
+I BOB. KO'P MANBALI TASVIRLARNING FIZIK XUSUSIYATLARI VA YUZAGA KELADIGAN MURAKKAB GEOMETRIK XATOLIKLAR TABIATI	5
+     1.1. Ko'p manbali ma'lumotlarning turlari va fizik farqlari	5
+     1.2. Geometrik xatoliklar va ularning tasnifi	7
+II BOB. TASVIRLARNI FAZOVIY MOSLASHTIRISHNING ILMIY-NAZARIY ASOSLARI, ALGORITMLARI VA BOSQICHLARI	9
+     2.1. Geometrik moslashtirish algoritmi	9
+III BOB. CHORVOQ SUV OMBORI MISOLIDA SENTINEL-1 VA SENTINEL-2 MA'LUMOTLARINI BIRLASHTIRISH VA TAHLIL QILISH BO'YICHA AMALIY ISH	15
+     3.1. Copernicus portalidan ma'lumotlarni qidirish va yuklab olish	15
+     3.2. QGIS da ma'lumotlarni yuklash va AOI koordinatalarini aniqlash	16
+     3.3. PowerShell va GDAL yordamida ma'lumotlarni kesib olish	18
+     3.4. Google Colab muhitida kanallarni yuklash va indekslarni hisoblash	19
+     3.5. K-Means klassifikatsiyasi va natijalar	20
+     3.7. SRTM DEM asosida to'g'on buzilishi stsenariyini modellashtirish	21
+     3.8. Natijalarni tahlil qilish va xulosa	22
+XULOSA	24
+FOYDALANILGAN ADABIYOTLAR RO'YXATI	25
+ILOVA	26
+     
+
+     
+
+QISQARTMA SO'ZLARGA IZOHI:
+* MZ - Masofadan zondlash (Remote Sensing).
+* GCP - Ground Control Points (Yerdagi tayanch nuqtalar).
+* ICP - Independent Check Points (Mustaqil tekshiruv nuqtalari).
+* AOI - Area Of Interest (Tadqiqot hududi).
+* SAR - Synthetic Aperture Radar (Sintetik aperturali radar).
+* GIS - Geografik axborot tizimlari (Geographic Information Systems).
+* RMSE - Root Mean Square Error (O'rtacha kvadratik xatolik).
+* DEM - Digital Elevation Model (Raqamli balandlik modeli).
+* SIFT - Scale-Invariant Feature Transform (Masshtabga bog'liq bo'lmagan xususiyatlarni o'zgartirish).
+* EPSG - European Petroleum Survey Group (Koordinatalar tizimini belgilovchi maxsus kodlar bazasi).
+* NDVI - Normalized Difference Vegetation Index (Normallashtirilgan o'simliklar farqi indeksi).
+* GDAL - Geospatial Data Abstraction Library (Geofazoviy ma'lumotlarni abstraksiyalash kutubxonasi).
+* QGIS - Quantum Geographic Information System (Kvant geografik axborot tizimi)
+     
+
+KIRISH
+     Zamonaviy geografiya, geodeziya, ekologiya, qishloq xo'jaligi va mudofaa sohalarini masofadan zondlash texnologiyalarisiz tasavvur qilib bo'lmaydi. O'tgan asrning 70-yillarida Landsat-1 sun'iy yo'ldoshining uchirilishi bilan boshlangan kosmik kuzatuv erasi bugungi kunga kelib misli ko'rilmagan darajada rivojlandi. Hozirgi kunda Yer orbitasida turli davlatlar (NASA, ESA, JAXA, Roscosmos) va xususiy kompaniyalarning (Planet Labs, Maxar Technologies) minglab kuzatuv sun'iy yo'ldoshlari harakatlanmoqda. Ular doimiy ravishda Yer sirtini turli xil spektral diapazonlarda (ko'rinadigan yorug'lik, infraqizil, mikroto'lqinli), turli balandliklardan (LSS, GEO orbitalar) va turli vaqtlarda suratga olib turadi. Olingan bu ulkan ma'lumotlar bazasi tabiatda va jamiyatda ro'y berayotgan o'zgarishlarni tahlil qilish imkonini beradi.
+     Biroq, tadqiqotchilar va GIS muhandislari oldida turgan eng yirik, doimiy va texnologik jihatdan murakkab muammolardan biri - bu turli xil datchiklardan (optik kameralar, radarlar, issiqlik sensorlari, lazerli skanerlar) olingan ma'lumotlarni yagona geofazoviy tizimga keltirish va ularni birgalikda ishlashga tayyorlash bo'lib,  ushbu muammoning ilmiy yechimi "Tasvirlarni fazoviy moslashtirish" deb ataladi.
+     Fazoviy moslashtirishsiz turli yillarda olingan tasvirlarni solishtirib bo'lmaydi. Sababi kompyuter tahlili pikselma-piksel amalga oshiriladi. Ayniqsa, obyektlarning chegaralarini aniqlash, kadastr yuritish kabi o'ta aniqlik talab etiladigan sohalarda 1-2 piksellik siljish yuzlab gektar yerni noto'g'ri hisoblashga olib kelishi mumkin. Ushbu mustaqil ishning maqsadi - ko'p manbali tasvirlarni fazoviy moslashtirish jarayonlarining nazariy va matematik asoslarini, kelib chiqadigan geometrik buzilishlar tabiatini chuqur o'rganish va QGIS ochiq kodli dasturiy ta'minotida mustaqil ravishda tasvirlarni xalqaro koordinata tizimiga bog'lash ko'nikmalarini shakllantirishdan iborat.
+I BOB. KO'P MANBALI TASVIRLARNING FIZIK XUSUSIYATLARI VA YUZAGA KELADIGAN MURAKKAB GEOMETRIK XATOLIKLAR TABIATI
+1.1. Ko'p manbali ma'lumotlarning turlari va fizik farqlari 
+     Ko'p manbali tasvirlar deyilganda, bir xil geografik hududning farqli texnologiyalar, to'lqin uzunliklari, fazoviy ruxsatlar yoki turli xil vaqtlarda olingan axborotlar to'plami tushuniladi. Bugungi kunda ob'ektni har tomonlama mukammal o'rganish uchun bitta datchik (masalan, faqat oddiy kamera) yetarli emas. MZ datchiklari funksional va fizik jihatdan quyidagicha farqlanadi va bir-birini to'ldiradi:
+     Optik datchiklar (Landsat, Sentinel-2, SPOT, MODIS). Bu tizimlar passiv datchiklar hisoblanadi. Ular o'zidan nur tarqatmaydi, balki Quyoshdan kelib, Yerdagi obyektlardan qaytgan elektromagnit nurlanishning ko'rinadigan va yaqin infraqizil (NIR, SWIR) qismini qayd etadi. Optik tasvirlar o'simliklar qoplami holati (NDVI indeksi yordamida), suv havzalarining kimyoviy tarkibi va tuproq turlarini aniqlashda juda aniq natija beradi. Ammo ularning eng katta zaifligi shundaki, ular bulutli ob-havoda (bulutni teshib o'ta olmaydi), tumanli kunda, shuningdek tunda ishlay olmaydi.
+     Radar tasvirlari (SAR - Sentinel-1, TerraSAR-X, ALOS PALSAR). Bular aktiv datchiklar bo'lib, ular o'zidan mikroto'lqinli radio signallarni (L, C, X diapazonlarida) Yerga qarab tarqatib, qaytib kelgan signalning kuchi va fazasini o'qish orqali ishlaydi. Eng asosiy yutug'i shundaki radar to'lqinlari bulutlar va yomg'irni teshib o'ta oladi hamda kechasi ham hududni "ko'ra" oladi. Radar tasvirlari orqali yerning namligi, kemalar qatnovi, muzliklarning siljishi hamda binolarning balandligi va strukturasini o'rganish mumkin. Biroq, radar tasvirining o'ziga xos geometriyasi (qiyshiq burchak ostida tushishi) va shovqinli ko'rinishi uning optik tasvir bilan moslashtirilishini o'ta murakkab masalaga aylantiradi.
+     LiDAR tizimlari (Light Detection and Ranging). Obyektgacha bo'lgan masofani aniqlash uchun lazer nuri impulslaridan (odatda UV, ko'rinadigan yoki NIR) foydalanadi. Odatda samolyot yoki dronlarga o'rnatiladi. Ular yordamida millimetrgacha aniqlikdagi Raqamli Balandlik Modellari (DEM), Raqamli Yer Modeli (DTM) va o'rmonlarning 3D modellarini yaratish mumkin.
+     Termal (issiqlik) tasvirlar (Landsat TIR datchigi, ASTER). Obyektlarning o'zidan tarqatadigan issiqlik radiatsiyasini (TIR) qayd etadi. Ular shaharlardagi "issiqlik orollari" (Urban Heat Island) muammosini, yer osti yong'inlarini yoki qishloq xo'jaligida suv tanqisligidan "stress" holatiga tushgan ekinlarni masofadan aniqlab berishda ishlatiladi.
+
+     1.1-rasm. MZ datchiklari funksional va fizik jihatdan farqlanishi
+     Ushbu farqli (masalan, issiqlik xaritasi va radar xaritasi) ma'lumotlarni birlashtirish hududning to'liq manzarasini beradi. Ammo bu datchiklarning fazodagi uchish balandligi, kameraning ko'rish burchagi va piksellar o'lchami keskin farq qilgani uchun, ularni raqamli ravishda ustma-ust tushirishda qator xatoliklar yuzaga chiqadi.
+1.2. Geometrik xatoliklar va ularning tasnifi 
+     Skaner qilingan har qanday xom (raw Level-0 yoki Level-1A) kosmik tasvir dastlab qattiq geometrik buzilishlarga ega bo'ladi. Agar bu xatoliklar olib tashlanmasa, tasvirni xaritaga tushirib bo'lmaydi. Bu buzilishlar kelib chiqishiga ko'ra tizimli xatolar va tizimsiz xatolar guruhlariga bo'linadi.
+     Tizimli xatolar. Bular oldindan hisoblab chiqish va datchikning ishlash prinsipiga qarab matematik modellashtirish oson bo'lgan, doimiy qonuniyatga asoslangan xatolar hisoblanadi.
+   * Skaner oynasi tezligi xatosi: Optik datchikning aylanish tezligi va sun'iy yo'ldoshning orbital harakat tezligi o'rtasidagi farq tasvirning bir tomonga qarab cho'zilib yoki yassilanib qolishiga olib keladi.
+   * Yerning aylanishi: Sun'iy yo'ldosh Shimoldan Janubga qarab harakatlanib skaner qilib tushayotgan 20-30 soniya vaqt ichida Yer ham G'arbdan Sharqqa qarab o'z o'qi atrofida aylanib ulguradi. Natijada to'g'ri to'rtburchak bo'lishi kerak bo'lgan tasvir qiya parallelogramm shaklini olib qoladi (hudud go'yoki g'arbga surilgandek tuyuladi).
+   * Panoramik buzilishlar: Sensorning o'rtasida olingan obyektlar o'zining asl o'lchamida ko'rinadi, ammo sensor ko'rish burchagining chetlariga (rasm burchaklariga) borgan sari obyektlar katta miqyosda cho'zilib, deformatsiyaga uchraydi.
+     Tizimsiz xatolar. Bular doimiy bo'lmagan, oldindan aytib bo'lmaydigan qiyin xatolar hisoblanadi. Ularni faqat Yerdagi tayanch nuqtalar (GCP) orqali yoxud yuqori aniqlikdagi GPS/IMU tizimlari orqaligina to'g'rilash mumkin.
+   * Platformaning kosmik tebranishlari: Samolyot yoki datchik o'rnatilgan sun'iy yo'ldosh kosmik bo'shliqda yoki atmosferada qat'iy bir xil harakatlanmaydi. Uning yon tomonga og'ishi (Roll), tumshug'i ko'tarilib-tushishi (Pitch) yoki o'z atrofida aylanishi (Yaw) kuzatiladi. Kichik bir graduslik og'ish yerdagi tasvirni kilometrlab chetga surib yuboradi.
+   * Relyefning ta'siri: Ayniqsa O'zbekiston kabi tog'li hududlarda baland cho'qqilar va pastqam daralar mavjud. Kamera obyektivi baland joyni o'ziga yaqinroq ko'rgani uchun tog' cho'qqilari tasvirning optik markazidan tashqariga qarab "yotib" yoki "siljib" tushadi. Agar bu tasvirni xaritaga tushirsangiz, tog' tepasidagi teleminora xaritadagi haqiqiy joyidan bir necha yuz metrlarga xato joylashgan bo'ladi.
+     SAR (Radar) datchiklariga xos noyob xatoliklar: Radar to'lqinlari qiya tushganligi uchun ularda Foreshortening (tog'ning sensorga qaragan tomoni qisqarib qolishi), Layover (tog' cho'qqisi uning etagidan oldinroq qayd qilinib, cho'qqi o'z asosi ustiga "yiqilib" tushishi) va Shadow (tog'ning orqa tomonida hech qanday signal yetib bormaydigan "qora soya" hududlari) kabi o'ta murakkab tizimsiz distorsiyalar yuzaga keladi. Ushbu xatolar radar tasvirini optik tasvirga moslashtirishni eng og'ir vazifaga aylantiradi.
+1.1-jadval. Tizimli va tizimsiz xatoliklarga bir nechta misol
+Xatolik guruhiXatolik nomiKelib chiqish sababiTasvirga ta'siriTizimliSkaner oynasi tezligiOptik datchik aylanishi va yo'ldosh tezligi farqiTasvir bir tomonga cho'ziladi yoki yassilanadi.Yerning aylanishiYo'ldosh uchish vaqtida Yerning o'z o'qi atrofida siljishiTo'g'ri to'rtburchak tasvir parallelogramm bo'lib qoladi.TizimsizPlatforma tebranishlariUchish apparatining Roll, Pitch, Yaw o'qlari bo'yicha og'ishiTasvir o'z o'rnidan kilometrlab chetga surilib ketishi mumkin.Relyef ta'siriYer sirtidagi balandliklar (tog'lar, daralar) farqiBaland ob'ektlar markazdan chetga "yiqilib" yoki siljib ko'rinadi.
+II BOB. TASVIRLARNI FAZOVIY MOSLASHTIRISHNING ILMIY-NAZARIY ASOSLARI, ALGORITMLARI VA BOSQICHLARI
+2.1. Geometrik moslashtirish algoritmi
+     Geometrik xatoliklarni bartaraf etib, har xil tabiatga ega bo'lgan bir nechta tasvirni bir-biriga tushirish (fazoviy moslashtirish) rasm muharrirlarida qilinadigan oddiy ish emas, balki chuqur matematik tahlil hisoblanadi. Fanda bu amaliyot qat'iy ketma-ketlikdagi 4 ta bosqichda amalga oshiriladi:
+1-bosqich: Xususiyatlarni ajratib olish 
+     Bu jarayonda xaritasi va koordinatalari aniq bo'lgan asosiy tasvirdan va unga ustma-ust tushirilishi kerak bo'lgan koordinatasiz ishchi tasvirdan bir-biriga mos keluvchi, noyob xususiyatlar qidirib topiladi. Bu mos tushgan joylar Yerdagi Tayanch Nuqtalar (Ground Control Points - GCP) deb nomlanadi. Bunda eng sifatli GCP bu vaqt va ob-havo o'tishi bilan o'zgarmaydigan antropogen inshootlar hamda o'tkir burchakli ob'ektlar hisoblanadi. Masalan:
+* Asfalt yo'llarning "X" yoki "T" shaklidagi kesishmalari (chorrahalar).
+* Katta kanallar, daryolar uzra qurilgan yirik ko'priklar markazi.
+* Zavod, fabrika va yirik stadionlarning aniq ko'rinib turuvchi burchaklari.
+* Aeroport uchish-qo'nish yo'laklari (VPP) ning o'ziga xos chiziqlari. GCP sifatida nimalarni tanlash umuman mumkin emas?
+* Daryo va ko'l qirg'oqlari (suv ko'payib-kamayishi sababli qirg'oq chizig'i siljiydi).
+* Daraxtzorlar, o'rmon chetlari (kesilishi yoki o'sishi mumkin).
+* Qumtepalar (shamol siljitadi), bulutlar va ularning soyalari.
+
+2.1-rasm. GCP`ning noto'g'ri tanlanishi natijasida tasvirning ko'chishi
+2-bosqich: Xususiyatlarni solishtirish 
+     Topilgan nuqtalar qatorini matematik yoki vizual tarzda bog'lash amaliyoti. Inson buni sichqoncha yordamida qo'lda bajarsa-da, zamonaviy gigabaytlik kosmik suratlarda kompyuter bu ishni avtomatik bajaradi. Kompyuterni "ko'rishga" o'rgatadigan ikkita fundamental yondashuv bor:
+     Hududga asoslangan solishtirish: Bu usulda kompyuter tayanch tasvirdagi kichik bir piksel kvadratini (masalan, 15x15 matrisa) oladi va ishchi tasvirning barcha qismlari ustidan yurgizib chiqib, yorug'lik hamda rang intensivligi jihatdan eng o'xshash joyni izlaydi. Buni aniqlash uchun Normalizatsiyalangan Kross-Korrelyatsiya (NCC) yoki O'zaro Axborot (Mutual Information - MI) kabi statistik formulalardan foydalaniladi. Ammo, optik va radar tasvirlarni solishtirishda bu usul ko'p xato qiladi, chunki ularning rangi va tabiati umuman boshqacha.
+     Xususiyatga asoslangan solishtirish: Zamonaviy yondashuv. Bunga Mashinani o'qitishda ham qo'llaniladigan mashhur SIFT (Scale-Invariant Feature Transform), SURF (Speeded Up Robust Features) yoki ORB algoritmlari kiradi. SIFT tasvirdan shunday matematik nuqtalarni topadiki, tasvir qanchalik miqyosda o'zgarmasin, aylantirilmasin, hattoki yorug'ligi xiralashmasin, algoritm o'sha nuqtani o'zining gradiyent vektorlari orqali taniydi. Ushbu yondashuv optik va SAR tasvirlarini moslashtirishda ham ancha barqaror natijalar ko'rsatadi.
+3-bosqich: Fazoviy o'zgartirish modelini tanlash 
+     GCP nuqtalar tarmog'i yaratilgandan so'ng, ishchi tasvirning millionlab piksellari qaysi tomonga, qanday egrilikda va qancha masofaga siljishi kerakligini belgilaydigan matematik tenlamalar tanlanadi. Ushbu modellar tasvirni qanchalik egib berishiga qarab tasniflanadi:
+     Affin o'zgartirishi: Bu eng sodda chiziqli usul. U ishchi tasvirni bir butun holda tekis siljitish, o'lchamini kattalashtirish yoki kichiklashtirish (scaling), ma'lum burchakka burish va qiya tortish amallarini bajaradi. Uning matematik ko'rinishi quyidagicha: 
+x' = a_0  + a_1 x + a_2 y
+y' = b_0  + b_1 x + b_2
+     y Bu yerda a va b parametrlar hisoblanadi. Affin transformatsiyasi to'g'ri chiziqlarni parallel ravishda saqlab qoladi. Asosan relyefi tekis bo'lgan cho'l va tekisliklar (masalan, Qizilqum) uchun yetarli natija beradi. Kamida 3 ta GCP talab qilinadi.
+     Polinomial o'zgartirish: Agar tasvirda chuqur, chiziqsiz distorsiyalar (kamera linzasi qiyshiqligi, yerning sharsimonligi tufayli) bo'lsa, chiziqli Affin yordam bermaydi. Bunday holatda tasvir xuddi "rezina" yoki "xamir" kabi ba'zi joylarida qattiq cho'zilib, ba'zi joylarida siqilishi kerak. 2-darajali polinom orqali tasvir global egrilik bilan bukiladi. Polinom darajasi qanchalik yuqori bo'lsa, tasvir shunchalik murakkab shaklda to'g'rilanadi. Ammo bunga juda ehtiyot bo'lish kerak: agar daraja yuqori bo'lib, GCP lar oz bo'lsa, tasvir g'ijimlanib ishga yaroqsiz holga keladi.
+     Ortorektifikatsiya: Masofadan zondlashdagi "oltin standart" va eng mukammal usul. Boshqa usullar Yerni tekis qog'oz deb faraz qilsa, ortorektifikatsiya balandlikni hisobga oladi (Z koordinata). Buning uchun har bir tasvir ostiga Raqamli Balandlik Modeli (DEM, masalan SRTM 30m) yotqiziladi. Maxsus algoritm kameraning uchish balandligi va tog'ning balandligini trigonometrik hisoblab, "siljib qolgan" tog' cho'qqilarini xaritadagi o'zining haqiqiy matematik joyiga surib qo'yadi. Faqatgina ortotransformasiya qilingan tasvirlardan shaharsozlikda va davlat kadastrida aniq yuzalarni o'lchash maqsadida foydalanish qonunan ruxsat etiladi.
+4-bosqich: Piksellarni qayta hisoblash 
+     Bu bosqich amaliyotning eng so'nggi qadami bo'lib, tasvir yangi joyiga (matematik modellar orqali) ko'chirilganda, eski kvadrat piksellar xaritadagi yangi to'g'ri to'rtburchak katak turlari  ustiga to'liq ustma-ust tushmay qoladi. Rasm biroz qiyshiq, qirrali bo'lib yotadi. Shuning uchun kompyuter xaritaning bo'sh kataklariga qanday qiymat berishni yangidan ko'rib chiqish kerak. Bunga esa Resampling deyiladi. Bu jarayonda eski kvadrat piksellar xaritadagi yangi to'g'ri to'rtburchak katak turlari ustiga to'liq tushmaydi, natijada tasvir qiyshiq yoki qirrali bo'lib qolishi mumkin. Shuning uchun kompyuter xaritaning bo'sh kataklariga qanday qiymat berishni yangidan hisoblab chiqishi kerak, bu esa resampling deb ataladi.
+     Eng yaqin qo'shni resampling usulida xaritadagi yangi katak o'zining markaziga eng yaqin joylashgan eski pikselning nurlanish qiymatini shundayligicha ko'chirib oladi. Tasvirning original ma'lumoti mutlaqo o'zgarmaydi. Bu usul qishloq xo'jaligida o'simlik turlarini klassifikatsiya qilish uchun eng to'g'risi hisoblanadi. Ammo vizual jihatdan qarasangiz, yo'llar va ob'ektlar "zinasimon", pixelli ko'rinib qoladi.
+
+2.2-rasm. Eng yaqin qo'shni usuli orqali resampling natijasi
+     Bilineyar interpolyatsiya esa silliqroq o'tishni ta'minlaydi. U yangi katakka eng yaqin bo'lgan 4 ta (2x2) eski pikselning qiymatini oladi va ularning masofasiga qarab vaznli o'rtacha arifmetik (weighted average) qiymatini chiqarib, yangi katakka yozadi. Zinasimonlik yo'qoladi, tasvir yoqimli bo'ladi, lekin ba'zi "keskin" (sharp) joylar xiralashib qolishi mumkin.
+
+2.3-rasm. Bilineyar interpolyatsiya usuli orqali resampling natijasi
+     Bikubik konvolyutsiya eng kuchli, aniq, ammo ko'p kompyuter protsessorini talab qiladigan jarayond bo'lib, u yangi joyga eng yaqin bo'lgan 16 ta (4x4) eski piksellarni uchinchi darajali ko'phadli funksiya yordamida qayta ishlab chiqadi. Natijada ham qirralar keskinligi saqlanadi, ham yuzalar silliq bo'ladi. Fotogrammetrik ishlarda va xaritalarni estetik vizualizatsiya qilishda asosan ushbu usul qo'llaniladi.
+
+2.4-rasm. Bikubik konvolyutsiya usuli orqali resampling natijasi
+     Umuman olganda ushbu uchta resampling usuli o'rtasidagi tanlov - bu ma'lumotlarning matematik aniqligi va tasvirning vizual jozibadorligi o'rtasidagi oltin muvozanatni topish hisoblanadi. Eng yaqin qo'shni usuli ma'lumotlarni o'zgartirmasligi bilan ilmiy tahlil va klassifikatsiya uchun ajralmas bo'lsa, Bilineyar va Bikubik usullari piksellar orasidagi masofani interpolyatsiya qilish orqali xaritalarni silliq va professional ko'rinishga keltirishga yordam beradi.
+
+     
+
+
+III BOB. CHORVOQ SUV OMBORI MISOLIDA SENTINEL-1 VA SENTINEL-2 MA'LUMOTLARINI BIRLASHTIRISH VA TAHLIL QILISH BO'YICHA AMALIY ISH
+     Ushbu bobda Yevropa Ittifoqining Copernicus kosmik dasturi doirasida taqdim etiladigan Sentinel-1 GRD radar tasviri va Sentinel-2 MSI L2A optik tasviri yordamida Chorvoq suv ombori hududi misolida amaliy ishlanadi.
+     Bunda turli fizik tabiatga ega multi-sensor ma'lumotlarini fazoviy moslashtirish orqali er qoplami klassifikatsiyasi va to'g'on buzilishi holati uchun suv toshqini xavfini modellashtiriladi.
+3.1. Copernicus portalidan ma'lumotlarni qidirish va yuklab olish
+     Amaliy ishni boshlash uchun https://dataspace.copernicus.eu/ rasmiy portaliga kirildi va quyidagi mezonlar asosida ikki xil sensor ma'lumotlari qidirildi va yuklab olindi.
+3.1.1. Sentinel-2 MSI L2A ma'lumotlarini qidirish
+     Portal xarita oynasida Chorvoq suv ombori atrofida to'rtburchak AOI belgilandi. Qidiruv filtrlari quyidagicha sozlandi:
+* Mission: Sentinel-2
+* Product type: S2MSI2A (Level-2A, Bottom-of-Atmosphere)
+* Date range: 2025-yil yoz davri (iyun-avgust)
+* Cloud cover: 0% - 1%
+     Qidiruv natijasida S2C_MSIL2A_20250719T060651_N0511_R134 granulasi tanlab olindi. Bu granula T42TWM UTM plitkasiga tegishli bo'lib, Chorvoq hududini to'liq qamrab oladi.
+
+3.1-rasm. Copernicus Data Space portalida Chorvoq hududi
+3.1.2. Sentinel-1 GRD ma'lumotlarini qidirish
+     Xuddi shu AOI uchun Sentinel-1 ma'lumotlari quyidagi mezonlar bilan qidirildi:
+* Mission: Sentinel-1
+* Product type: IW_GRDH_1S
+* Polarisation: VV+VH
+* Orbit direction: Ascending
+* Tanlangan mahsulot: S1A_IW_GRDH_1SDV_20250727T131523. Faylning S3 yo'li orqali yuklab olindi.
+3.2. QGIS da ma'lumotlarni yuklash va AOI koordinatalarini aniqlash
+     Yuklab olingan ZIP arxivlardan fayllar chiqarildi. QGIS dasturida yangi loyiha ochildi va koordinata tizimi EPSG:32642 sifatida belgilandi.
+3.2.1. Sentinel-2 TCI tasvirini yuklash
+     Sentinel-2 granulasining R10m papkasidan T42TWM_20250719T060651_TCI_10m.jp2 fayli QGIS ga yuklanib, true color ko'rinishda vizualizatsiya qilindi. Xaritada Chorvoq suv ombori, unga quyiluvchi daryolar va atrofdagi tog' massivlari yaqqol ko'rindi.
+
+3.2-rasm. QGIS oynasida Sentinel-2 TCI (true color) tasviri yuklanib, Chorvoq suv ombori to'liq ko'rinayotgan holat.
+3.2.2. AOI chegaralarini aniqlash
+     QGIS asosiy oynasining pastki qismidagi koordinata paneli yordamida sichqonchani xaritaning turli burchaklariga olib borib, Chorvoq suv omborini to'liq qamrab oladigan to'rtburchak AOI chegaralari aniqlandi:
+     3.1-jadval. Chorvoq AOI chegaralar koordinatalari
+NuqtaKoordinatalarYuqori chap563913E, 4625435NPastki o'ng604775E, 4599345N
+3.3. PowerShell va GDAL yordamida ma'lumotlarni kesib olish
+     Sentinel-1 va Sentinel-2 fayllari juda katta hajmga ega (har biri ~860 MB - 1.7 GB) bo'lgani uchun ularni to'liq QGIS ga yuklash kompyuter resurslarini haddan tashqari yuklaydi. Shuning uchun barcha fayllar avval GDAL asboblari yordamida AOI ga mos ravishda kesib olindi.
+3.3.1. PowerShell muhitini sozlash
+     QGIS dasturining bin papkasida joylashgan GDAL buyruqlarini PowerShell terminalida ishlatish uchun avval PROJ ma'lumotlar bazasi yo'lini qo'lda ko'rsatish talab etildi:
+       $env:PROJ_DATA = "C:\Program Files\QGIS 3.40.15\share\proj"
+     Keyin terminal ish papkasi QGIS bin papkasiga o'tkazildi:
+       cd "C:\Program Files\QGIS 3.40.15\bin"
+3.3.2. Sentinel-2 kanallarini kesib olish
+     Har bir kanal uchun gdal_translate buyrug'i ishlatildi. B08 kanali uchun namuna:
+       .\gdal_translate -projwin 563913 4625435 604775 4599345 -projwin_srs EPSG:32642 "...\T42TWM_20250719T060651_B08_10m.jp2" "...\charvak\B08.tif"
+     Xuddi shu buyruq B02, B03, B04 kanallari uchun ham bajarildi. Har bir fayl ~20 MB hajmda hosil bo'ldi.
+3.3.3. Sentinel-1 VV kanalini o'zgartirish va kesib olish
+     Sentinel-1 fayli GCP asosida joylashtirilgani uchun gdalwarp buyrug'i ishlatildi. Bu buyruq bir vaqtda CRS o'zgartirish (EPSG:4326 → EPSG:32642), AOI ga kesib olish va piksel o'lchamini 10m ga keltirish vazifalarini bajaradi:
+       .\gdalwarp -t_srs EPSG:32642 -tr 10 10 -te 563913 4599345 604775 4625435 -r cubic "...\s1a-iw-grd-vv-...001.tiff" "...\charvak\VV.tif"
+
+
+3.3-rasm. PowerShell terminalida barcha 5 ta GDAL buyruqlari muvaffaqiyatli bajarilganligi natijasi
+3.4. Google Colab muhitida kanallarni yuklash va indekslarni hisoblash
+     Barcha 5 ta kesib olingan fayl Google Drive ga yuklandi. Google Colab muhitida Python yordamida tahlil qilindi.
+3.5.1. Kutubxonalarni o'rnatish va kanallarni yuklash
+     rasterio kutubxonasi yordamida har bir kanal o'qildi. Sentinel-1 VV va Sentinel-2 kanallari o'rtasidagi 1 piksellik hajm farqi skimage.transform.resize funksiyasi orqali bartaraf etildi.
+3.5.2. Spektral indekslarni hisoblash
+     Quyidagi indekslar hisoblandi va 7 ta belgidan iborat umumiy massiv tuzildi:
+3.2-jadval. Har xil kanallarning implementatsiyasi
+BelgiFormulaMaqsadB02, B03, B04, B08To'g'ridan-to'g'riSpektral ma'lumotlarVV_norm(VV-min)/(max-min)*10000Radar backscatterNDVI(B08-B04)/(B08+B04)O'simlik qoplamasıNDWI(B03-B08)/(B03+B08)Suv ob'ektlari3.5. K-Means klassifikatsiyasi va natijalar
+3.6.1. Klasterlash parametrlari
+     KMeans algoritmi (n_clusters=4, random_state=42, n_init=10) normallashtirilgan 7 ta belgidan iborat massivga qo'llanildi. Dastlab 5 ta sinf bilan sinab ko'rilganda "Shaharsozlik" sinfi tog' tizmalariga noto'g'ri tayinlanishi kuzatildi. Shuning uchun 4 ta sinfga bo'lindi.
+3.6.2. Klaster taqsimoti
+     Klassifikatsiya natijasida quyidagi klaster taqsimoti olindi:
+3.3-jadval. Klassifikatsiya natijasi
+KlasterSinf nomiMaydon foiziAsosiy belgi3Suv~4%Eng yuqori NDWI1O'simlik~27%Eng yuqori NDVI4Ochiq tuproq/Tosh~16%Yuqori B020Qishloq xo'jaligi/Butazor~53%Qolgan klaster3.6.3. Er qoplami klassifikatsiyasi xaritasi
+     Klassifikatsiya natijasi Sentinel-2 true color tasvirga qoplama sifatida ko'rsatildi. Chorvoq suv ombori ko'k rang bilan, o'simlik zonalari yashil rang bilan, ochiq tog' yon bag'irlari sariq-jigarrang rang bilan aniq ajralib turdi.
+
+3.4-rasm. K-Means klassifikatsiyasi natijasida hosil bo'lgan 4 sinfli er qoplami xaritasi. Bunda Ko'k (Suv), Yashil (O'simlik), Sariq-jigarrang (Ochiq tuproq/Tosh), Sariq (Qishloq xo'jaligi/Butazor)
+3.7. SRTM DEM asosida to'g'on buzilishi stsenariyini modellashtirish
+3.7.1. DEM ma'lumotlarini tayyorlash
+     CGIAR-CSI SRTM 90m ma'lumotlar bazasidan srtm_50_04.tif va srtm_51_04.tif plitkalari yuklab olindi. Chorvoq AOI ga mos kesma ajratib olindi:
+     3.4-jadval. DEM ma'lumotlari uchun keltirilgan parametrlar.
+ParametrQiymatKesma o'lchamlari300 × 600 pikselPiksel o'lchami~90 mBalandlik diapazoni666 - 3538 mTo'g'on toji balandligi~907 mSuv ombori odatiy sathi~900 m     
+3.7.2. Suv toshqini xavf zonalari va maydonlar
+     To'g'on to'liq buzilishi stsenariyida balandlikka asoslangan 4 xavf zonasi aniqlandi:
+Xavf zonasiBalandlikMaydonTavsifHalokatli (Qizil)< 800 m52.7 km²Boshlang'ich toshqin yo'liKatta (To'q ko'k)800 - 850 m18.1 km²Chirchiq vodiysiO'rta (Ko'k)850 - 880 m44.7 km²Vodiy yoqa hududlariKichik (Och ko'k)880 - 910 m25.0 km²Toshqin chetki hududiJAMI-140.5 km²Barcha xavf zonalari
+
+3.5-rasm. Chorvoq to'g'oni buzilishi stsenariyidagi suv toshqini xavf zonalari xaritasi. Sentinel-2 true color tasvirga SRTM DEM asosida 4 ta rangli zona (qizil, to'q ko'k, ko'k, och ko'k) qoplangan.
+3.8. Natijalarni tahlil qilish va xulosa
+     Ushbu amaliy ish davomida quyidagi asosiy natijalar qo'lga kiritildi:
+  * Sentinel-1 radar va Sentinel-2 optik ma'lumotlari muvaffaqiyatli birlashtirildi. Ikkala sensor bir-birini to'ldirdi: radar bulutli havoda ham ishonchli natija bersa, optik tasvir spektral ko'rsatkichlar orqali er qoplamini aniq ajratadi.
+  * K-Means algoritmi yordamida 4 sinfli klassifikatsiya yaratildi. Suv ob'ektlari, o'simlik, ochiq tuproq va qishloq xo'jaligi sinflari aniqlandi.
+  * To'g'on buzilishi stsenariyida jami 140.5 km² maydon 4 ta xavf zonasiga ajratildi. Halokatli zona Chirchiq daryosi vodiysi bo'ylab Toshkentga yo'nalgan bo'lib, bu natija fuqarolik mudofaasi va favqulodda vaziyatlarni rejalashtirishda foydalanish mumkin bo'lgan real ma'lumot hisoblanadi.
+  * GDAL buyruq satri asboblari orqali katta hajmli fayllar kompyuter resurslarini ortiqcha yuklamasdan tez va samarali qayta ishlandi. Google Colab muhiti esa mahalliy resurs cheklovlarini bartaraf etdi.
+     Umuman olganda amaliy ish ko'p sensorli ma'lumotlarni birlashtirish usulining tabiiy ofatlar xavfini baholash va resurslardan oqilona foydalanish masalalarida qanchalik keng imkoniyatlar yaratishini yaqqol namoyish etdi. 
+
+
+XULOSA
+     Mazkur mustaqil ishda platforma tebranishlari, Yerning aylanishi va relyef ta'siridagi geometrik xatolarni GCP, Polinomial transformatsiya hamda Cubic resampling usullari orqali tuzatishning ilmiy asoslari ko'rib chiqildi.
+     Amaliy ishda esa quyidagicha asosiy natijalar olindi:
+  * Sentinel-1 va Sentinel-2 tasvirlari GDAL yordamida yagona koordinata tizimiga keltirilib, Chorvoq suv ombori hududi uchun 7 kanalli massiv yaratildi.
+  * K-Means algoritmi yordamida yer qoplamining 4 ta sinfi ajratildi.
+  * SRTM relyef modeli asosida Chorvoq to'g'oni buzilishi ssenariysi ishlab chiqildi. Natijada 140.5km^2 maydon xavf ostida ekanligi, shundan 52.7km^2 maydon Toshkent yo'nalishidagi halokatli zona ekanligi aniqlandi.
+     Umuman olganda sifatli fazoviy moslashtirish iqlim o'zgarishlarini tahlil qilish, tabiiy ofatlarni prognozlash va xalq xo'jaligi uchun ishonchli geofazoviy qarorlar qabul qilish imkonsiz hisoblanadi.
+
+
+     
+FOYDALANILGAN ADABIYOTLAR RO'YXATI
+1. Lillesand, T., Kiefer, R. W., & Chipman, J. (2015). Remote Sensing and Image Interpretation (7th Edition). John Wiley & Sons. (Fazoviy buzilishlar va sensorlar dinamikasi qismi).
+2. Richards, J. A. (2013). Remote Sensing Digital Image Analysis: An Introduction (5th Edition). Springer-Verlag. (Resampling va Polinomial modellar qismi).
+3. Zitová, B., & Flusser, J. (2003). Image registration methods: a survey. Image and Vision Computing, 21(11), 977-1000. (Tadqiqot maqolasi).
+4. Safayev A.S. va boshq. "Geoinformatsion tizimlar va masofadan zondlash asoslari". O'quv qo'llanma. Toshkent - 2018.
+5. QGIS Development Team. (2023). QGIS User Guide (Georeferencer plugin and Map Canvas manipulation). Rasmiy veb-hujjat: https://docs.qgis.org/
+6. Earthdata (NASA) ochiq ma'lumotlar bazasi materiallari va masofaviy ta'lim portallari (ARSET) - https://earthdata.nasa.gov/
+7. SIFT va avtomatlashtirilgan moslashtirish algoritmlari to'g'risida ochiq fan materiallari (IEEE Xplore).
+     
+     
+     
+
+ILOVA
+Link (dastur): https://colab.research.google.com/drive/1Z9hNnlzjcqdewflGNWKmm7k-gMXNVSKn?usp=sharing 
